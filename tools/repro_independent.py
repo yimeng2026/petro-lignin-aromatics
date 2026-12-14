@@ -22,9 +22,9 @@ def load():
 def main():
     d=load(); N=20000
     rngs=[
-    ("conversion",d["conversion"]["min"],d["conversion"]["max"]),
-    ("selectivity",d["selectivity"]["min"],d["selectivity"]["max"]),
-    ("recovery",d["recovery"]["min"],d["recovery"]["max"]),
+    (d["conversion"]["min"],d["conversion"]["max"]),
+    (d["selectivity"]["min"],d["selectivity"]["max"]),
+    (d["recovery"]["min"],d["recovery"]["max"]),
     ]
     xs=[_f(d,[lo+(hi-lo)*pt[i] for i,(lo,hi) in enumerate(rngs)]) for pt in _pts(N,len(rngs))]
     out={"method":"halton","p10":round(_pct(xs,.10),3),"p50":round(_pct(xs,.50),3),"p90":round(_pct(xs,.90),3),"N":N}
