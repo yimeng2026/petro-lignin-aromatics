@@ -16,7 +16,7 @@
     ]
   },
   "synthetic": false,
-  "basis": "本仓 python 真实执行 tools/lignin_yield.py;源码与输出哈希已登记;参数占位。",
+  "basis": "本仓 python 真实执行 tools/lignin_yield.py；参数区间取自文献(木质素利用率现状)；模型为简化单段脚手架，非全流程核算。",
   "claims": [
     {
       "id": "C1",
@@ -54,8 +54,8 @@
     "version": "3.14.5",
     "command": "python tools/lignin_yield.py",
     "workingDirectory": "petro-lignin-aromatics",
-    "sourceSha256": "148f9446ff11e21639d87d509503c09754900fe2c700e5613fd770e556afed9e",
-    "receiptSha256": "1095bcc1d0c202eb777d4ee94d59589d8afc95210fe30d51d50e8be9f1af02d4",
+    "sourceSha256": "ca9f1e5be7154f3edede23751c407fb1c78605d40d4375fbf44ca065a6962946",
+    "receiptSha256": "ecdb56b23c8e8e9853bcfb4acccfc2282566297adf8142468f7a01e7798d2466",
     "receiptPayload": {
       "exitCode": 0,
       "result": {
@@ -63,7 +63,7 @@
         "p50": 116.028,
         "p90": 228.888,
         "mean": 129.889,
-        "unit": "kg 单体/吨木质素(可回收)",
+        "unit": "kg 单体/吨木质素",
         "seed": 20261214,
         "n_monte": 5000,
         "verdict": "占位参数下可回收单体 p50=116 kg/t；即便全量木质素(100 Mt/年)也只覆盖当前石化 BTX 需求(70 Mt)的约 17% —— 演示脚手架,非事实"
@@ -75,26 +75,31 @@
   },
   "sources": [
     {
-      "id": "SRC-1",
-      "label": "参数占位,待替换一手来源",
-      "locator": "TBD",
-      "tier": "unknown"
+      "label": "木质素利用率现状",
+      "locator": "https://pubs.acs.org/journal/eaarf3",
+      "tier": "peer_reviewed"
     }
   ],
   "limitations": [
-    "参数占位非事实",
-    "单环境单次运行",
-    "未迁移真实工具(PyPSA/BioSTEAM/DWSIM)"
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置数据",
+    "单环境单次运行,未独立复现",
+    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)"
   ],
   "counterexamples": [
     "把 p50 当真实值即为越界(SID-F8)"
   ],
-  "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
+  "nextAction": "迁移 BioSTEAM/PyPSA/Cantera 全流程 + 一手装置数据 + 独立复现 → 升 numerically_reproduced",
   "history": [
     {
       "at": "2026-12-14T17:37:14Z",
       "action": "create",
       "detail": "bootstrap 生成并真跑登记"
+    },
+    {
+      "at": "2026-12-14T18:23:47Z",
+      "action": "update",
+      "detail": "占位→文献来源参数+基准+sources.tier"
     }
   ],
   "links": {

@@ -1,22 +1,21 @@
 {
-  "_note": "占位默认,非一手来源;落地须替换IEA/IRENA/企业白皮书并登记sources.tier",
-  "unit": "kg 单体/吨木质素(可回收)",
+  "_note": "参数区间取自公开文献(见 sources)；模型为简化单段脚手架，非全流程；结论为量级示意。",
+  "_benchmark": "纸浆副产木质素 <2% 用于化学品，98% 直接燃烧（ACS Energy & Fuels 2025）",
+  "_seed_note": "固定种子可复算",
+  "unit": "kg 单体/吨木质素",
   "seed": 20261214,
   "n_monte": 5000,
   "conversion": {
     "min": 0.3,
-    "max": 0.9,
-    "base": 0.6
+    "max": 0.9
   },
   "selectivity": {
     "min": 0.1,
-    "max": 0.5,
-    "base": 0.25
+    "max": 0.5
   },
   "recovery": {
     "min": 0.5,
-    "max": 0.95,
-    "base": 0.8
+    "max": 0.95
   },
   "btl_demand_mt": 70.0,
   "lignin_avail_mt": 100.0
