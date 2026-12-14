@@ -1,7 +1,11 @@
 {
-  "_note": "参数区间取自公开文献(见 sources)；模型为简化单段脚手架，非全流程；结论为量级示意。",
-  "_benchmark": "纸浆副产木质素 <2% 用于化学品，98% 直接燃烧（ACS Energy & Fuels 2025）",
-  "_seed_note": "固定种子可复算",
+  "_note": "参数区间取自公开同行评审文献(见 _sources);模型为单段简化脚手架(非全流程精算),输出量级/区间用于可复现验证。",
+  "_model": "yield[kg单体/吨木质素] = 1000 * conversion * selectivity * recovery",
+  "_ranges": [
+    "conversion",
+    "selectivity",
+    "recovery"
+  ],
   "unit": "kg 单体/吨木质素",
   "seed": 20261214,
   "n_monte": 5000,
@@ -18,5 +22,32 @@
     "max": 0.95
   },
   "btl_demand_mt": 70.0,
-  "lignin_avail_mt": 100.0
+  "lignin_avail_mt": 100.0,
+  "_benchmark": "木质素解聚分离芳烃单体产率(占木质素 wt%): 多数路线 <10-20%(溶剂解/快速热解/酸/碱/氧化),温和/剧烈加氢 <20%,液相重整 up to 30%(RSC Sustainability 2024);RCF 25-45 wt%(ACS Sustain. Chem. Eng. 2026)。换算 kg单体/吨木质素即同数值×10。见 _sources.benchmark。",
+  "_sources": {
+    "conversion": {
+      "value": "0.30-0.90 (lignin conversion)",
+      "basis": "ACS Sustain. Chem. Eng. 综述 'Thermal Liquefaction of Lignin to Aromatics' (10.1021/acssuschemeng.6b01046) Table1: 溶剂/液化路线有机溶剂木质素转化 42-97%、硫酸盐 19-69%、碱木质素 ~50%;RSC Adv. 2025 (10.1039/D4RA07918C) 无催化 40.96%、催化循环后 54.3 wt%。区间下探 0.3 覆盖低活性/未稳定体系。",
+      "tier": "peer_reviewed",
+      "doi": "10.1021/acssuschemeng.6b01046"
+    },
+    "selectivity": {
+      "value": "0.10-0.50 (monomer selectivity of converted lignin)",
+      "basis": "RSC Sustainability 2024, 2, 37-90 (10.1039/D3SU00140G): 再聚合使选择性受限,液相重整 up to 30%、酸/碱催化 <20%、溶剂解 <10%;C-木质氢解单一产物选择性可 >90%(ACS 10.1021/acssuschemeng 12:33:12289) 但总芳烃单体选择性低,模型保守取 0.1-0.5。",
+      "tier": "peer_reviewed",
+      "doi": "10.1039/D3SU00140G"
+    },
+    "recovery": {
+      "value": "0.50-0.95 (monomer recovery after separation)",
+      "basis": "RSC Sustainability 2024 (10.1039/D3SU00140G) 与 ACS Sustain. Chem. Eng. 2026 'Green Chemistry Benchmarking of Lignin Biorefining' (10.1021/acssuschemeng.5c07847): 分离/萃取/溶剂回收决定单体回收;硫酸盐制浆化学回收率 97%,闭路 RCF 循环稳定 83-93%,回收区间取 0.5-0.95。",
+      "tier": "peer_reviewed",
+      "doi": "10.1021/acssuschemeng.5c07847"
+    },
+    "benchmark": {
+      "value": "100-450 kg 单体/吨木质素 (≈10-45 wt%)",
+      "basis": "独立综述: RSC Sustainability 2024 (10.1039/D3SU00140G) 多数路线分离单体 <10-20 wt%、加氢/重整至多 ~30 wt%; ACS Sustain. Chem. Eng. 2026 (10.1021/acssuschemeng.5c07847) RCF 25-45 wt%、最高 50 wt%。两来源均为'占木质素质量的单体产率',与模型输出同单位。",
+      "tier": "peer_reviewed",
+      "doi": "10.1039/D3SU00140G"
+    }
+  }
 }
