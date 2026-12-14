@@ -22,7 +22,7 @@ def load():
 def main():
     d=load(); N=20000
     rngs=[
-    ("conversion",d["conversion"]["min"],d["conversion"]["max"])\n    ("selectivity",d["selectivity"]["min"],d["selectivity"]["max"])\n    ("recovery",d["recovery"]["min"],d["recovery"]["max"])\n    ]
+    ("conversion",d["conversion"]["min"],d["conversion"]["max"]),\n    ("selectivity",d["selectivity"]["min"],d["selectivity"]["max"]),\n    ("recovery",d["recovery"]["min"],d["recovery"]["max"]),\n    ]
     xs=[_f(d,[lo+(hi-lo)*pt[i] for i,(lo,hi) in enumerate(rngs)]) for pt in _pts(N,len(rngs))]
     out={"method":"halton","p10":round(_pct(xs,.10),3),"p50":round(_pct(xs,.50),3),"p90":round(_pct(xs,.90),3),"N":N}
     print(json.dumps(out,ensure_ascii=False,indent=2));return out
