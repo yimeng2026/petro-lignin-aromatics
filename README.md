@@ -22,3 +22,9 @@
 - `tools/lignin_yield.py`：纯stdlib蒙特卡洛(固定种子,报p10/p50/p90)
 - `data/result.json`：一次真实运行
 - `evidence/PETRO-LIG-YIELD-0001.evidence.json`：executed 级证据
+
+
+## 可复算件
+- `tools/lignin_yield.py`：纯stdlib蒙特卡洛(固定种子,报p10/p50/p90)
+- `data/result.json`：一次真实运行
+- `evidence/PETRO-LIG-YIELD-0001.evidence.json`：executed 级证据
