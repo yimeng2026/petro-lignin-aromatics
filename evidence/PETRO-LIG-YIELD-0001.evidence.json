@@ -1,0 +1,108 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-LIG-YIELD-0001",
+  "title": "木质素→芳烃单体 可复算脚手架一次真实运行(executed)",
+  "subject": "固定种子+占位参数下 lignin_yield.py 能否运行并产出分布",
+  "level": "executed",
+  "levelClaim": {
+    "permits": [
+      "该脚手架在该环境该输入下真实运行并产出分布"
+    ],
+    "forbids": [
+      "数值为真实成本/收率",
+      "参数一手",
+      "可推广工业规模"
+    ]
+  },
+  "synthetic": false,
+  "basis": "本仓 python 真实执行 tools/lignin_yield.py;源码与输出哈希已登记;参数占位。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "脚本运行成功并产出分布",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "该分布代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "木质素→芳烃单体",
+    "validWithin": "占位参数+固定种子一次运行",
+    "excluded": [
+      "一手参数",
+      "工业规模",
+      "事实结论"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T17:36:01Z",
+    "note": "本地真实执行,非独立复现"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/lignin_yield.py",
+    "workingDirectory": "petro-lignin-aromatics",
+    "sourceSha256": "148f9446ff11e21639d87d509503c09754900fe2c700e5613fd770e556afed9e",
+    "receiptSha256": "1095bcc1d0c202eb777d4ee94d59589d8afc95210fe30d51d50e8be9f1af02d4",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 52.301,
+        "p50": 116.028,
+        "p90": 228.888,
+        "mean": 129.889,
+        "unit": "kg 单体/吨木质素(可回收)",
+        "seed": 20261214,
+        "n_monte": 5000,
+        "verdict": "占位参数下可回收单体 p50=116 kg/t；即便全量木质素(100 Mt/年)也只覆盖当前石化 BTX 需求(70 Mt)的约 17% —— 演示脚手架,非事实"
+      }
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "label": "参数占位,待替换一手来源",
+      "locator": "TBD",
+      "tier": "unknown"
+    }
+  ],
+  "limitations": [
+    "参数占位非事实",
+    "单环境单次运行",
+    "未迁移真实工具(PyPSA/BioSTEAM/DWSIM)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实值即为越界(SID-F8)"
+  ],
+  "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
+  "history": [
+    {
+      "at": "2026-12-14T17:36:01Z",
+      "action": "create",
+      "detail": "bootstrap 生成并真跑登记"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "executed",
+    "petro-lignin-aromatics"
+  ]
+}

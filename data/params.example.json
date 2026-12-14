@@ -1,0 +1,23 @@
+{
+  "_note": "占位默认,非一手来源;落地须替换IEA/IRENA/企业白皮书并登记sources.tier",
+  "unit": "kg 单体/吨木质素(可回收)",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "conversion": {
+    "min": 0.3,
+    "max": 0.9,
+    "base": 0.6
+  },
+  "selectivity": {
+    "min": 0.1,
+    "max": 0.5,
+    "base": 0.25
+  },
+  "recovery": {
+    "min": 0.5,
+    "max": 0.95,
+    "base": 0.8
+  },
+  "btl_demand_mt": 70.0,
+  "lignin_avail_mt": 100.0
+}
